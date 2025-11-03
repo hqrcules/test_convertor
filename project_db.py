@@ -2,11 +2,10 @@ from sqlalchemy import String, Float
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 from sqlalchemy import create_engine
 
-PGUSER = "Ваші значення"
-PGPASSWORD = "Ваші значення"
+import os
+DATABASE_URL = "postgresql://web_convertor_db_ui70_user:HQpQkvyVbwxqDzYRsEsbQ8kXk59UCveU@dpg-d44f52fdiees73d8bg3g-a/web_convertor_db_ui70"
 
-engine = create_engine(f"postgresql+psycopg2://{PGUSER}:{PGPASSWORD}@localhost:5433/web_convertor", echo=True)
-Session = sessionmaker(bind=engine)
+engine = create_engine(DATABASE_URL, echo=True)
 
 class Base(DeclarativeBase):
     def create_db(self):
